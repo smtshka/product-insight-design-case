@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Как в Product Insight AI связали отзывы, цитаты и гипотезы. Восемь интерактивных сравнений, две концепции и проверки работающего интерфейса.">
+<title>Product Insight AI — дизайн исследовательского пространства</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="gallery.css">
+<script defer src="library.js"></script>
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<a class="skip" href="#compare">К сравнению экранов</a>
+<header><div class="wrap bar">
+<strong><i aria-hidden="true"></i>Product Insight AI</strong>
+<nav aria-label="Содержание"><a href="#compare">До / После</a><a href="#process">Ход работы</a><a href="#results">Проверки</a><a href="#archive">Архив</a></nav>
+<a class="demo" href="https://product-insight-demo.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Открыть демо в новой вкладке">Открыть демо <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap">
+<section class="intro" aria-labelledby="title">
+<div><p class="meta">Дизайн-кейс <span>Декабрь 2026</span></p>
+<h1 id="title">От отзывов к гипотезе</h1>
+<p>К дизайн-ревью исследователь готовит карточку проблемы. Как показать, сколько раз её упомянули в отзывах о переводах, и дать команде проверить каждую цитату?</p></div>
+<figure class="quote"><figcaption>Синтетический отзыв № 7</figcaption>
+<blockquote>«После отправки <mark>не вижу статус</mark> и <mark>не могу открыть чек</mark>.»</blockquote>
+<p>Один отзыв · две проблемы · две цитаты</p></figure>
+</section>
+<section class="studio" id="compare" aria-label="Восемь сравнений интерфейса" tabindex="-1">
+<div class="chooser">
+<div class="step"><span>Сравнение <b id="position">1 из 8</b></span>
+<div><button id="prev" aria-label="Предыдущая пара">←</button><button id="next" aria-label="Следующая пара">→</button></div></div>
+<select id="pair" aria-label="Выберите экран для сравнения"></select>
+</div>
+<section class="viewer" aria-label="Сравнение экранов">
+<div class="tools"><div class="switch" role="group" aria-label="Отображение">
+<button data-mode="before">До</button><button data-mode="after">После</button><button data-mode="both">Рядом</button></div>
+<span id="size"></span></div>
+<div id="stage"></div>
+<p class="tip">Нажмите на снимок, чтобы открыть оригинал в новой вкладке.</p>
+</section>
+<section id="notes" aria-live="polite" aria-atomic="true"></section>
+</section>
+<p class="caption">Восемь пар показывают последнюю итерацию интерфейса 20 декабря. «До» — версия 12B.1, «После» — 12B.2. В каждой паре совпадают размер окна, синтетические данные и шаг сценария. Прокрутка может отличаться.</p>
+<noscript>Для переключения снимков включите JavaScript.</noscript>
+<section class="chapter" id="process">
+<h2>Как менялось рабочее место</h2>
+<div class="origin"><div>
+<h3>С чего начали</h3>
+<p>Уже можно было загрузить CSV или XLSX, получить группы отзывов, исправить разметку и скачать карточку. Но долю группы и число пригодных строк приходилось сопоставлять в разных частях экрана. На телефоне все группы шли перед отзывами.</p>
+<p>Для проверки вариантов выбрали конкретную задачу. Нужно найти жалобу на статус перевода в строке № 7, отделить её от жалобы на чек и решить, какую цитату показать на ревью.</p></div>
+<a class="frame" href="previous/before-baseline-desktop.png" target="_blank" rel="noopener"><img src="previous/before-baseline-desktop.png" loading="lazy" alt="Исходная сводка, список групп и начало отзывов"><span>Исходный интерфейс · a3b7faa ↗</span></a>
+</div>
+<h3>Два статических эскиза</h3>
+<p>В обоих макетах выбрана одна и та же проблема. Это варианты компоновки до реализации. В архиве можно посмотреть также редактор и карточку каждого варианта.</p>
+<div class="split concepts">
+<figure><a href="sketches/concept-a-01.png" target="_blank" rel="noopener"><img loading="lazy" src="sketches/concept-a-01.png" alt="Эскиз A с тремя колонками"></a>
+<figcaption><h4>A. Верстак исследователя</h4><p>Список групп остаётся слева, отзывы в центре, карточка справа. Можно сменить группу, не теряя контекст. Для длинных отзывов остаётся меньше места.</p></figcaption></figure>
+<figure><a href="sketches/concept-b-01.png" target="_blank" rel="noopener"><img loading="lazy" src="sketches/concept-b-01.png" alt="Эскиз B с последовательным чтением материалов"></a>
+<figcaption><h4>B. Досье проблемы</h4><p>Чтение начинается с оригиналов и цитат. Гипотеза появляется после наблюдения. Для перехода к другой проблеме нужно вернуться к оглавлению.</p></figcaption></figure>
+</div>
+<aside class="decision"><h3>Что вошло в продукт</h3>
+<p>На широком экране оставили три колонки A. Из B взяли порядок чтения карточки и последовательную компоновку на телефоне. Для правок сохранили диалог с возвратом к выбранной строке.</p>
+<p>ИИ-рецензент Claude Opus 5.5 оценил A на 73 из 100, B на 71 из 100, а реализацию 12B.1 на 82 из 100. Это субъективные оценки разных материалов. По этим баллам нельзя судить о поведении пользователей.</p></aside>
+<div class="origin">
+<div><h3>Что уточнили после реализации</h3>
+<p>Редактор показывал «Вручную» до сохранения. Теперь черновик подписан, а маркер остаётся на точном фрагменте исходного текста. У второй проблемы сохраняется свой источник.</p>
+<p>В паспорте разделили пустые строки и дубликаты. На телефоне подробности покрытия раскрываются отдельно, а действия карточки остаются на экране при прокрутке.</p>
+<a href="#compare" id="edit-link">Сравнить редактор цитаты ↑</a></div>
+<a class="frame" href="sketches/system.png" target="_blank" rel="noopener"><img loading="lazy" src="sketches/system.png" alt="Эскиз дизайн-системы с палитрой и примерами элементов"><span>Палитра и элементы · ранний эскиз ↗</span></a></div>
+<p class="caption">В реализации синий квадрат показывает автоматическое назначение, сливовый круг — ручное. Рядом есть текстовая подпись. Жёлтый маркер показывает границы цитаты. Смысл проверяет человек.</p>
+</section>
+<section class="chapter" id="results">
+<h2>Что проверили в продукте</h2>
+<div class="origin"><div>
+<h3>Публичное демо · 6d9e950</h3>
+<p>21 декабря 2026 года. В демо работают детерминированные правила без генерации LLM. Числа считает код. Все 12 исходных строк доступны, для расчёта долей пригодны 9 или 11 в зависимости от учёта копий.</p>
+<p>В проверенном разборе проблема статуса отмечена в 2 из 9 отзывов. Это наблюдение по примеру. Предположение о том, почему статус трудно найти, ещё нужно проверить.</p>
+<p>В версии карточки 7 подтвердили две цитаты и скачали TXT. После изменения доказательства в версии 8 осталась одна выбранная цитата, подтверждение снято, экспорт скрыт.</p>
+</div>
+<a class="frame" href="public/results-1366.png" target="_blank" rel="noopener"><img loading="lazy" src="public/results-1366.png" alt="В публичной версии выбраны две строки о статусе перевода, справа показана гипотеза"><span>Снимок работающего приложения ↗</span></a>
+</div>
+<div class="split checks"><div><h3>Инженерная проверка</h3>
+<p>В локальной регрессии приложения прошли 274 теста Pytest и 12 групп Playwright. На публичном стенде отдельно прошли три сквозных сценария и проверка двух изолированных профилей.</p>
+<p>Сборки JS и CSS совпали побайтно. Проверка 320 и 390 px проходила в Chrome на компьютере. Работа на реальных телефонах и с экранными дикторами требует отдельной проверки.</p>
+<p>В выборке из 22 сочетаний текста и фона интерфейса 12B.2 минимальный контраст составил 4,69 к 1. Для исходного текста на маркере — 11,92 к 1. Полный аудит WCAG не проводился.</p>
+</div>
+<div><h3>Отдельный эксперимент с LLM · 7B</h3>
+<p>Один завершённый прогон модели openai/gpt-6-luna через Mozg AI на 80 уникальных синтетических отзывах. Покрытие 80 из 80. Это результаты эксперимента вне демо.</p>
+<dl><div><dt>TP / FP / FN</dt><dd>69 / 0 / 3</dd></div><div><dt>Micro-Precision</dt><dd>100 %</dd></div><div><dt>Micro-Recall</dt><dd>95,83 %</dd></div><div><dt>Micro-F1</dt><dd>97,87 %</dd></div><div><dt>Strict Exact Match</dt><dd>93,75 %</dd></div><div><dt>Цитаты одобрены владельцем</dt><dd>69 из 69</dd></div></dl>
+<p>Строгое совпадение учитывает набор назначений и причину. Результаты не переносятся на реальные банковские данные. Экономию времени и эффективность работы людей не измеряли.</p></div></div>
+</section>
+<section id="archive" class="chapter">
+<h2>Архив экранов</h2>
+<p>147 изображений из исходной галереи, 22 снимка публичной версии и один эскиз дизайн-системы. Всё снято на синтетических примерах. Ошибки сохранения и ограничение запросов воспроизводились в браузерных тестах.</p>
+<label for="series">Подборка</label> <select id="series"></select>
+<p id="count" role="status"></p><div id="extra" class="grid"></div>
+</section>
+</main><footer><div class="wrap bar"><span>Product Insight AI · 2026</span><a href="OFL.txt">Лицензия Inter</a><a href="#title">Наверх ↑</a></div></footer>
+</body></html>
